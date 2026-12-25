@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #02040a;
+  --bg-deep: #050a18;
+  --bg-nebula: #0a1430;
+  --cyan: #22d3ee;
+  --blue: #3b82f6;
+  --electric: #38bdf8;
+  --violet: #a855f7;
+  --indigo: #6366f1;
+  --gold: #fbbf24;
+  --text-main: #f1f5ff;
+  --text-muted: #94a3c8;
+  --glass-bg: rgba(8, 15, 36, 0.56);
+  --glass-border: rgba(56, 189, 248, 0.2);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--text-main);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: transparent;
+    color: var(--text-main);
+    overflow-x: clip;
+    font-family: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.35);
+    color: #ffffff;
+  }
+}
+
+.font-display {
+  font-family: "Syne", "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Crisp semi-solid frosted navy card surface */
+.holo-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(8, 17, 42, 0.86) 0%,
+    rgba(4, 10, 26, 0.8) 100%
+  );
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.holo-card-glow {
+  position: relative;
+}
+
+.holo-card-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.45),
+    rgba(99, 102, 241, 0.2),
+    rgba(168, 85, 247, 0.4)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.text-gradient-electric {
+  background: linear-gradient(
+    110deg,
+    #e0f2fe 0%,
+    #38bdf8 34%,
+    #818cf8 68%,
+    #c084fc 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(120deg, #fef08a 0%, #fbbf24 45%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Futuristic grid background utility */
+.cyber-grid {
+  background-image: linear-gradient(
+      rgba(56, 189, 248, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Subtle scanline shimmer for holographic screens */
+.holo-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 3px,
+    rgba(56, 189, 248, 0.035) 4px
+  );
+}
+
+/* Orbital spin animations */
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulseBeacon {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes portalWave {
+  0% {
+    transform: scale(0.92) rotate(0deg);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.04) rotate(180deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(0.92) rotate(360deg);
+    opacity: 0.55;
+  }
+}
+
+@keyframes auroraDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(9vw, 8vh, 0) scale(1.12);
+  }
+}
+
+@keyframes auroraDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-10vw, 10vh, 0) scale(1.1);
+  }
+}
+
+@keyframes auroraDriftC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-7vw, -9vh, 0) scale(0.94);
+  }
+}
+
+@keyframes gridSweep {
+  0% {
+    transform: translate3d(-65%, 0, 0);
+  }
+  100% {
+    transform: translate3d(65%, 0, 0);
+  }
+}
+
+@keyframes waveDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-5%, -14px, 0);
+  }
+}
+
+@keyframes cosmicPulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSlow 24s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitReverse 32s linear infinite;
+}
+
+.animate-float-y {
+  animation: floatY 6s ease-in-out infinite;
+}
+
+.animate-pulse-beacon {
+  animation: pulseBeacon 3.2s ease-in-out infinite;
+}
+
+.animate-portal-wave {
+  animation: portalWave 14s linear infinite;
+}
+
+.animate-aurora-a {
+  animation: auroraDriftA 22s ease-in-out infinite;
+}
+
+.animate-aurora-b {
+  animation: auroraDriftB 26s ease-in-out infinite;
+}
+
+.animate-aurora-c {
+  animation: auroraDriftC 24s ease-in-out infinite;
+}
+
+.animate-grid-sweep {
+  animation: gridSweep 14s ease-in-out infinite alternate;
+}
+
+.animate-wave-drift {
+  animation: waveDrift 18s ease-in-out infinite;
+}
+
+.animate-cosmic-pulse {
+  animation: cosmicPulse 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-float-y,
+  .animate-pulse-beacon,
+  .animate-portal-wave,
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-aurora-c,
+  .animate-grid-sweep,
+  .animate-wave-drift,
+  .animate-cosmic-pulse {
+    animation: none !important;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #02040a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #22d3ee, #6366f1, #a855f7);
+  border-radius: 9999px;
+}
+
+/* Lenis recommended rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
